@@ -12,6 +12,11 @@
     "name": "ducheng1",
     "email": "w729567588@163.com"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh.md"
+  ],
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
