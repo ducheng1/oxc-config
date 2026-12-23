@@ -1,7 +1,7 @@
 import type { OxfmtConfig } from 'oxfmt'
 
 const config: OxfmtConfig = {
-  printWidth: 120,
+  printWidth: 80,
   semi: false,
   singleQuote: true,
   quoteProps: 'consistent',

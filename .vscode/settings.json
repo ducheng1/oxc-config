@@ -3,6 +3,8 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "always"
   },
+  "oxc.enable": true,
+  "oxc.fixKind": "all",
   "[jsonc]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },

@@ -11,6 +11,12 @@ English | [中文](./README.zh.md)
 pnpm add -D @ducheng1/oxlint-config oxlint
 ```
 
+If you are using `TypeScript`, install `oxlint-tsgolint` additionally, or disable `typeAware` and `typeCheck`.
+
+```sh
+pnpm add -D oxlint-tsgolint
+```
+
 ## Usage
 
 Create an `oxlint.config.ts` file in your project root and pick the preset that matches your project:
@@ -37,12 +43,15 @@ export default defineConfig({
 
 ## Available presets
 
-| Config     | Import                                                       | Built-in rules                                          |
-| ---------- | ------------------------------------------------------------ | ------------------------------------------------------- |
-| Base       | `import { baseConfig } from '@ducheng1/oxlint-config'`       | `eslint`, `import`, `node`, `oxc`, `promise`, `unicorn` |
-| TypeScript | `import { typescriptConfig } from '@ducheng1/oxlint-config'` | Everything in Base plus `typescript`                    |
+| Config     | Import                                                       | Built-in rules                                  |
+| ---------- | ------------------------------------------------------------ | ----------------------------------------------- |
+| Base       | `import { baseConfig } from '@ducheng1/oxlint-config'`       | `eslint`, `import`, `promise`, `unicorn`        |
+| TypeScript | `import { typescriptConfig } from '@ducheng1/oxlint-config'` | `typescript` (with type-aware checking enabled) |
+| React      | `import { reactConfig } from '@ducheng1/oxlint-config'`      | Base plus `react`, `react-perf`                 |
+| Next.js    | `import { nextjsConfig } from '@ducheng1/oxlint-config'`     | Base plus `react`, `react-perf`, `nextjs`       |
+| Vue        | `import { vueConfig } from '@ducheng1/oxlint-config'`        | Base plus `vue`                                 |
 
-Both presets also enable `env.builtin` and ignore common generated files, lockfiles, editor folders, and caches (`node_modules`, `dist`, `.turbo`, `.tanstack`, etc.).
+All presets also enable `env.builtin` and ignore common generated files, lockfiles, editor folders, and caches (`node_modules`, `dist`, `.turbo`, `.tanstack`, etc.).
 
 ## Extending a preset
 
