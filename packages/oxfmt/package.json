@@ -17,6 +17,11 @@
     "url": "git+https://github.com/ducheng1/oxc-config.git",
     "directory": "packages/oxfmt"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh.md"
+  ],
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
