@@ -5,18 +5,35 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
-    "lint": "oxlint",
-    "format": "oxfmt"
+    "lint": "oxlint --fix --no-error-on-unmatched-pattern",
+    "format": "oxfmt --no-error-on-unmatched-pattern",
+    "release:oxfmt": "turbo run release --filter @ducheng1/oxfmt-config",
+    "release:oxlint": "turbo run release --filter @ducheng1/oxlint-config",
+    "commit": "git add . && czg",
+    "commitlint": "commitlint --edit",
+    "prepare": "husky"
   },
   "dependencies": {
     "@ducheng1/oxfmt-config": "workspace:*",
     "@ducheng1/oxlint-config": "workspace:*"
   },
   "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "cz-git": "catalog:",
+    "czg": "catalog:",
+    "husky": "catalog:",
+    "nano-staged": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:"
+  },
+  "nano-staged": {
+    "*": [
+      "pnpm run lint",
+      "pnpm run format"
+    ]
   },
   "devEngines": {
     "packageManager": {

@@ -18,8 +18,8 @@
     "README.zh.md"
   ],
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "exports": {
     "./*": "./dist/*",
     ".": {
@@ -48,9 +48,11 @@
     }
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown",
+    "release": "bumpp --commit \"chore(oxlint-config): release {tag}\" --tag \"oxlint-config@{version}\""
   },
   "devDependencies": {
+    "bumpp": "catalog:",
     "oxlint": "catalog:",
     "tsdown": "catalog:"
   }
