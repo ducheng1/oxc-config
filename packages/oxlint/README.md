@@ -26,7 +26,7 @@ import { baseConfig } from '@ducheng1/oxlint-config'
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
-  extends: [baseConfig],
+  extends: [baseConfig()],
 })
 ```
 
@@ -37,7 +37,7 @@ import { typescriptConfig } from '@ducheng1/oxlint-config'
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
-  extends: [typescriptConfig],
+  extends: [typescriptConfig()],
 })
 ```
 
@@ -55,14 +55,37 @@ All presets also enable `env.builtin` and ignore common generated files, lockfil
 
 ## Extending a preset
 
-Add or override rules alongside the preset:
+Every preset accepts an optional custom config, which is deep-merged into the preset:
 
 ```typescript
 import { typescriptConfig } from '@ducheng1/oxlint-config'
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
-  extends: [typescriptConfig],
+  extends: [
+    typescriptConfig({
+      rules: {
+        // Your project-specific rules
+      },
+    }),
+  ],
+})
+```
+
+Merge behavior:
+
+- Plain objects (e.g. `rules`, `env`, `options`) are merged recursively; user values take precedence
+- Arrays under `extends`, `plugins`, and `ignorePatterns` are concatenated and deduplicated
+- Other arrays (e.g. a rule's severity/options tuple) are replaced by the user value
+
+Rules can also be added or overridden directly on the config:
+
+```typescript
+import { typescriptConfig } from '@ducheng1/oxlint-config'
+import { defineConfig } from 'oxlint'
+
+export default defineConfig({
+  extends: [typescriptConfig()],
   rules: {
     // Your project-specific rules
   },

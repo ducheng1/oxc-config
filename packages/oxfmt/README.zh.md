@@ -19,28 +19,33 @@ pnpm add -D @ducheng1/oxfmt-config oxfmt
 import config from '@ducheng1/oxfmt-config'
 import { defineConfig } from 'oxfmt'
 
-export default defineConfig({
-  ...config,
-})
+export default defineConfig(config())
 ```
 
-展开预设后，可以覆盖任意选项：
+可以向函数传入自定义配置，它会与预设进行深度合并，且用户配置优先：
 
 ```typescript
 import config from '@ducheng1/oxfmt-config'
 import { defineConfig } from 'oxfmt'
 
-export default defineConfig({
-  ...config,
-  singleQuote: false,
-})
+export default defineConfig(
+  config({
+    singleQuote: false,
+  }),
+)
 ```
+
+合并规则：
+
+- 普通对象（如 `jsdoc`、`sortImports`、`sortTailwindcss`）递归合并，用户配置优先
+- `ignorePatterns` 数组拼接并去重
+- 其他值（包括嵌套数组）直接以用户配置覆盖
 
 ## 默认配置
 
 该预设包含以下配置项：
 
-- `printWidth`：`120`
+- `printWidth`：`80`
 - `semi`：`false`
 - `singleQuote`：`true`
 - `quoteProps`：`'consistent'`

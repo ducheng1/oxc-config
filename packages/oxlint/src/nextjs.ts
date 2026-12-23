@@ -9,8 +9,9 @@ import {
   reactRules,
   unicornRules,
 } from './modules'
+import { mergeConfig } from './utils/mergeConfig'
 
-const nextjsConfig: OxlintConfig = {
+const defaultNextjsConfig: OxlintConfig = {
   extends: [
     eslintRules,
     importRules,
@@ -26,5 +27,8 @@ const nextjsConfig: OxlintConfig = {
   },
   ignorePatterns: IGNORE_PATTERNS,
 }
+
+const nextjsConfig = (userConfig?: OxlintConfig): OxlintConfig =>
+  mergeConfig(defaultNextjsConfig, userConfig)
 
 export default nextjsConfig

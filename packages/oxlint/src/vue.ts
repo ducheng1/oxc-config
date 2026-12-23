@@ -8,8 +8,9 @@ import {
   unicornRules,
   vueRules,
 } from './modules'
+import { mergeConfig } from './utils/mergeConfig'
 
-const vueConfig: OxlintConfig = {
+const defaultVueConfig: OxlintConfig = {
   extends: [eslintRules, importRules, promiseRules, unicornRules, vueRules],
   env: {
     builtin: true,
@@ -18,5 +19,8 @@ const vueConfig: OxlintConfig = {
   },
   ignorePatterns: IGNORE_PATTERNS,
 }
+
+const vueConfig = (userConfig?: OxlintConfig): OxlintConfig =>
+  mergeConfig(defaultVueConfig, userConfig)
 
 export default vueConfig

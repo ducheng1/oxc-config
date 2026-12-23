@@ -26,7 +26,7 @@ import { baseConfig } from '@ducheng1/oxlint-config'
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
-  extends: [baseConfig],
+  extends: [baseConfig()],
 })
 ```
 
@@ -37,7 +37,7 @@ import { typescriptConfig } from '@ducheng1/oxlint-config'
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
-  extends: [typescriptConfig],
+  extends: [typescriptConfig()],
 })
 ```
 
@@ -55,14 +55,38 @@ export default defineConfig({
 
 ## 扩展预设
 
-在预设基础上添加或覆盖规则：
+所有预设都是函数，可传入自定义配置，与预设进行深度合并：
 
 ```typescript
 import { typescriptConfig, vueConfig } from '@ducheng1/oxlint-config'
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
-  extends: [typescriptConfig, vueConfig],
+  extends: [
+    typescriptConfig({
+      rules: {
+        // 你的项目专属规则
+      },
+    }),
+    vueConfig(),
+  ],
+})
+```
+
+合并规则：
+
+- 普通对象（如 `rules`、`env`、`options`）递归合并，用户配置优先
+- `extends`、`plugins`、`ignorePatterns` 数组拼接并去重
+- 其他数组（如规则级别/选项数组）直接以用户配置覆盖
+
+也可以直接在配置对象上添加或覆盖规则：
+
+```typescript
+import { typescriptConfig, vueConfig } from '@ducheng1/oxlint-config'
+import { defineConfig } from 'oxlint'
+
+export default defineConfig({
+  extends: [typescriptConfig(), vueConfig()],
   rules: {
     // 你的项目专属规则
   },
