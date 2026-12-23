@@ -8,8 +8,9 @@ import {
   reactRules,
   unicornRules,
 } from './modules'
+import { mergeConfig } from './utils/mergeConfig'
 
-const reactConfig: OxlintConfig = {
+const defaultReactConfig: OxlintConfig = {
   extends: [eslintRules, importRules, promiseRules, unicornRules, reactRules],
   env: {
     builtin: true,
@@ -18,5 +19,8 @@ const reactConfig: OxlintConfig = {
   },
   ignorePatterns: IGNORE_PATTERNS,
 }
+
+const reactConfig = (userConfig?: OxlintConfig): OxlintConfig =>
+  mergeConfig(defaultReactConfig, userConfig)
 
 export default reactConfig

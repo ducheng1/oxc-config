@@ -2,8 +2,9 @@ import type { OxlintConfig } from 'oxlint'
 
 import { IGNORE_PATTERNS } from './constant/ignore'
 import { eslintRules, importRules, promiseRules, unicornRules } from './modules'
+import { mergeConfig } from './utils/mergeConfig'
 
-const baseConfig: OxlintConfig = {
+const defaultBaseConfig: OxlintConfig = {
   extends: [eslintRules, importRules, promiseRules, unicornRules],
   env: {
     builtin: true,
@@ -12,5 +13,8 @@ const baseConfig: OxlintConfig = {
   },
   ignorePatterns: IGNORE_PATTERNS,
 }
+
+const baseConfig = (userConfig?: OxlintConfig): OxlintConfig =>
+  mergeConfig(defaultBaseConfig, userConfig)
 
 export default baseConfig

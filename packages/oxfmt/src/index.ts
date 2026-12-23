@@ -1,6 +1,8 @@
 import type { OxfmtConfig } from 'oxfmt'
 
-const config: OxfmtConfig = {
+import { mergeConfig } from './utils/mergeConfig'
+
+const defaultConfig: OxfmtConfig = {
   printWidth: 80,
   semi: false,
   singleQuote: true,
@@ -40,5 +42,8 @@ const config: OxfmtConfig = {
     'bun.lock',
   ],
 }
+
+const config = (userConfig?: OxfmtConfig): OxfmtConfig =>
+  mergeConfig(defaultConfig, userConfig)
 
 export default config

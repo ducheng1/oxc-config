@@ -19,28 +19,33 @@ Create an `oxfmt.config.ts` file in your project root:
 import config from '@ducheng1/oxfmt-config'
 import { defineConfig } from 'oxfmt'
 
-export default defineConfig({
-  ...config,
-})
+export default defineConfig(config())
 ```
 
-You can override any option after spreading the preset:
+You can pass your own options as an argument; they are deep-merged with the preset and take precedence:
 
 ```typescript
 import config from '@ducheng1/oxfmt-config'
 import { defineConfig } from 'oxfmt'
 
-export default defineConfig({
-  ...config,
-  singleQuote: false,
-})
+export default defineConfig(
+  config({
+    singleQuote: false,
+  }),
+)
 ```
+
+Merge behavior:
+
+- Plain objects (e.g. `jsdoc`, `sortImports`, `sortTailwindcss`) are merged recursively; user values take precedence
+- `ignorePatterns` arrays are concatenated and deduplicated
+- Other values (including nested arrays) are replaced by the user value
 
 ## Included defaults
 
 The preset configures the following options:
 
-- `printWidth`: `120`
+- `printWidth`: `80`
 - `semi`: `false`
 - `singleQuote`: `true`
 - `quoteProps`: `'consistent'`
