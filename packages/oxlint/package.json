@@ -12,6 +12,11 @@
     "name": "ducheng1",
     "email": "w729567588@163.com"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ducheng1/oxc-config.git",
+    "directory": "packages/oxlint"
+  },
   "files": [
     "dist",
     "README.md",
