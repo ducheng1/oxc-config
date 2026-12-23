@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'oxfmt-config@*'
+      - 'oxlint-config@*'
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Resolve package from tag
+        id: pkg
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          KEY="${TAG%%@*}"
+          VERSION="${TAG#*@}"
+          case "$KEY" in
+            oxfmt-config)
+              NAME="@ducheng1/oxfmt-config"
+              DIR="packages/oxfmt"
+              ;;
+            oxlint-config)
+              NAME="@ducheng1/oxlint-config"
+              DIR="packages/oxlint"
+              ;;
+            *)
+              echo "::error::Unsupported tag '$TAG'. Expected oxfmt-config@<version> or oxlint-config@<version>."
+              exit 1
+              ;;
+          esac
+          PKG_VERSION="$(node -p "require('./${DIR}/package.json').version")"
+          if [ "$PKG_VERSION" != "$VERSION" ]; then
+            echo "::error::Tag version '$VERSION' does not match ${DIR}/package.json version '$PKG_VERSION'."
+            exit 1
+          fi
+          {
+            echo "name=$NAME"
+            echo "dir=$DIR"
+            echo "version=$VERSION"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm --filter "${{ steps.pkg.outputs.name }}" build
+
+      - name: Publish to npm
+        run: pnpm --filter "${{ steps.pkg.outputs.name }}" publish --access public --no-git-checks --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ steps.pkg.outputs.name }}@${{ steps.pkg.outputs.version }}
+          generate_release_notes: true

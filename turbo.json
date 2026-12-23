@@ -1,0 +1,9 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalPassThroughEnv": ["Path"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"]
+    }
+  }
+}

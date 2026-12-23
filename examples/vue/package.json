@@ -1,0 +1,17 @@
+{
+  "name": "@ducheng1/oxc-config/examples-vue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "@ducheng1/oxlint-config": "workspace:*",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "oxlint": "catalog:",
+    "typescript": "catalog:"
+  }
+}
