@@ -7,8 +7,8 @@
     "build": "turbo run build",
     "lint": "oxlint --fix --no-error-on-unmatched-pattern",
     "format": "oxfmt --no-error-on-unmatched-pattern",
-    "release:oxfmt": "turbo run release --filter @ducheng1/oxfmt-config",
-    "release:oxlint": "turbo run release --filter @ducheng1/oxlint-config",
+    "release:oxfmt": "pnpm run --filter @ducheng1/oxfmt-config release",
+    "release:oxlint": "pnpm run --filter @ducheng1/oxlint-config release",
     "commit": "git add . && czg",
     "commitlint": "commitlint --edit",
     "prepare": "husky"
