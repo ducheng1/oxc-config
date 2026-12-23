@@ -5,6 +5,12 @@ on:
     tags:
       - 'oxfmt-config@*'
       - 'oxlint-config@*'
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Tag to release, e.g. oxfmt-config@1.1.1'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -16,6 +22,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -30,9 +39,11 @@ jobs:
       - name: Resolve package from tag
         id: pkg
         shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${INPUT_TAG:-${GITHUB_REF_NAME}}"
           KEY="${TAG%%@*}"
           VERSION="${TAG#*@}"
           case "$KEY" in
@@ -55,10 +66,24 @@ jobs:
             exit 1
           fi
           {
+            echo "tag=$TAG"
             echo "name=$NAME"
             echo "dir=$DIR"
             echo "version=$VERSION"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Verify tag is on main
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.pkg.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          TAG_COMMIT="$(git rev-parse "${RELEASE_TAG}^{commit}")"
+          if ! git merge-base --is-ancestor "${TAG_COMMIT}" origin/main; then
+            echo "::error::Tag '${RELEASE_TAG}' is not merged into main. Releases must go through a PR merged into main."
+            exit 1
+          fi
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -74,6 +99,6 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: ${{ steps.pkg.outputs.tag }}
           name: ${{ steps.pkg.outputs.name }}@${{ steps.pkg.outputs.version }}
           generate_release_notes: true

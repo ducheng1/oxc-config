@@ -34,7 +34,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "release": "bumpp --commit \"chore(oxfmt-config): release {tag}\" --tag \"oxfmt-config@{version}\""
+    "release": "bumpp"
   },
   "devDependencies": {
     "bumpp": "catalog:",

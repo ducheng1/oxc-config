@@ -54,7 +54,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "release": "bumpp --commit \"chore(oxlint-config): release {tag}\" --tag \"oxlint-config@{version}\""
+    "release": "bumpp"
   },
   "devDependencies": {
     "bumpp": "catalog:",

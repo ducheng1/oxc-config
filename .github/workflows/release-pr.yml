@@ -1,0 +1,82 @@
+name: Release on dev to main
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  tag:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'dev'
+    runs-on: ubuntu-latest
+    outputs:
+      tags: ${{ steps.tag.outputs.tags }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Create tags for released packages
+        id: tag
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          set -euo pipefail
+
+          CHANGED_FILES="$(git diff --name-only "${BASE_SHA}" "${MERGE_SHA}")"
+          TAGS='[]'
+
+          tag_package() {
+            local key="$1"
+            local dir="$2"
+            local version
+            version="$(node -p "require('./${dir}/package.json').version")"
+            local tag="${key}@${version}"
+
+            if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+              echo "::warning::Tag ${tag} already exists, skipping. Bump the version on dev before merging if you want to release."
+              return
+            fi
+
+            git tag "${tag}" "${MERGE_SHA}"
+            git push origin "refs/tags/${tag}"
+            TAGS="$(node -p "JSON.stringify([...JSON.parse(process.argv[1]), process.argv[2]])" "${TAGS}" "${tag}")"
+          }
+
+          if grep -qE '^packages/oxfmt/' <<< "${CHANGED_FILES}"; then
+            tag_package oxfmt-config packages/oxfmt
+          fi
+
+          if grep -qE '^packages/oxlint/' <<< "${CHANGED_FILES}"; then
+            tag_package oxlint-config packages/oxlint
+          fi
+
+          echo "tags=${TAGS}" >> "${GITHUB_OUTPUT}"
+
+  publish:
+    needs: tag
+    if: needs.tag.outputs.tags != '[]' && needs.tag.outputs.tags != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ${{ fromJSON(needs.tag.outputs.tags) }}
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ matrix.tag }}
+    secrets: inherit
