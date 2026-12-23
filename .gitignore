@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+### turbo ###
+.turbo/
+
+### vscode ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

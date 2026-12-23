@@ -1,0 +1,52 @@
+{
+  "name": "@ducheng1/oxlint-config",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "linter config",
+    "oxc",
+    "oxlint"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "ducheng1",
+    "email": "w729567588@163.com"
+  },
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    "./*": "./dist/*",
+    ".": {
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./base": {
+      "import": "./dist/base.mjs",
+      "types": "./dist/base.d.ts"
+    },
+    "./typescript": {
+      "import": "./dist/typescript.mjs",
+      "types": "./dist/typescript.d.ts"
+    },
+    "./react": {
+      "import": "./dist/react.mjs",
+      "types": "./dist/react.d.ts"
+    },
+    "./nextjs": {
+      "import": "./dist/nextjs.mjs",
+      "types": "./dist/nextjs.d.ts"
+    },
+    "./vue": {
+      "import": "./dist/vue.mjs",
+      "types": "./dist/vue.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsdown"
+  },
+  "devDependencies": {
+    "oxlint": "catalog:",
+    "tsdown": "catalog:"
+  }
+}
