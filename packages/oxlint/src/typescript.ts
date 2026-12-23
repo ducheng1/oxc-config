@@ -1,12 +1,18 @@
 import type { OxlintConfig } from 'oxlint'
 
 import { IGNORE_PATTERNS } from './constant/ignore'
-import { eslintConfig, importConfig, nodeConfig, oxcConfig, promiseConfig, tsConfig, unicornConfig } from './modules'
+import { typescriptRules } from './modules'
 
 const typescriptConfig: OxlintConfig = {
-  extends: [eslintConfig, importConfig, nodeConfig, oxcConfig, promiseConfig, unicornConfig, tsConfig],
+  extends: [typescriptRules],
   env: {
     builtin: true,
+    es2020: true,
+    browser: true,
+  },
+  options: {
+    typeAware: true,
+    typeCheck: true,
   },
   ignorePatterns: IGNORE_PATTERNS,
 }

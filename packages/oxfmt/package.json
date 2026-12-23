@@ -1,6 +1,6 @@
 {
   "name": "@ducheng1/oxfmt-config",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "",
   "keywords": [
     "code format",
@@ -23,8 +23,8 @@
     "README.zh.md"
   ],
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": "./dist/index.mjs",
@@ -33,9 +33,11 @@
     "./*": "./dist/*"
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown",
+    "release": "bumpp --commit \"chore(oxfmt-config): release {tag}\" --tag \"oxfmt-config@{version}\""
   },
   "devDependencies": {
+    "bumpp": "catalog:",
     "oxfmt": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"

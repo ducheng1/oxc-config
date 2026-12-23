@@ -3,6 +3,8 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "always"
   },
+  "oxc.enable": true,
+  "oxc.fixKind": "all",
   "[jsonc]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
@@ -13,6 +15,9 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[javascript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   }
 }

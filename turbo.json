@@ -3,7 +3,9 @@
   "globalPassThroughEnv": ["Path"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"]
+      "inputs": ["$TURBO_DEFAULT$"],
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
     }
   }
 }
