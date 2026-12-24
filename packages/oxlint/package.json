@@ -1,6 +1,6 @@
 {
   "name": "@ducheng1/oxlint-config",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "",
   "keywords": [
     "linter config",
@@ -54,7 +54,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "release": "bumpp --commit \"chore(oxlint-config): release {tag}\" --tag \"oxlint-config@{version}\""
+    "release": "bumpp"
   },
   "devDependencies": {
     "bumpp": "catalog:",
