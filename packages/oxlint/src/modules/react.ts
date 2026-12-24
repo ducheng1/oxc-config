@@ -13,5 +13,6 @@ export const reactRules: OxlintConfig = {
     ],
     'react/function-component-definition': 'error',
     'react/no-array-index-key': 'warn',
+    'react/set-state-in-effect': 'off',
   },
 }

@@ -3,6 +3,7 @@ import type { OxlintConfig } from 'oxlint'
 export const eslintRules: OxlintConfig = {
   plugins: ['eslint'],
   rules: {
+    'curly': ['error', 'all'],
     'for-direction': 'error',
     'no-async-promise-executor': 'error',
     'no-case-declarations': 'error',
@@ -46,6 +47,7 @@ export const eslintRules: OxlintConfig = {
     'require-yield': 'error',
     'use-isnan': 'error',
     'valid-typeof': 'error',
+    'no-unused-vars': 'error',
     'func-style': [
       'error',
       'declaration',
