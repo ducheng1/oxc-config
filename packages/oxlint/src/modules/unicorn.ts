@@ -19,7 +19,6 @@ export const unicornRules: OxlintConfig = {
     'unicorn/no-instanceof-builtins': 'error',
     'unicorn/no-new-array': 'error',
     'unicorn/no-new-buffer': 'error',
-    'unicorn/number-literal-case': 'error',
     'unicorn/prefer-dom-node-text-content': 'error',
     'unicorn/prefer-includes': 'error',
     'unicorn/prefer-node-protocol': 'error',
@@ -27,5 +26,7 @@ export const unicornRules: OxlintConfig = {
     'unicorn/prefer-string-starts-ends-with': 'error',
     'unicorn/prefer-type-error': 'error',
     'unicorn/throw-new-error': 'error',
+    // oxfmt lowercases hexadecimal digits, so this rule conflicts with the formatter.
+    'unicorn/number-literal-case': 'off',
   },
 }
