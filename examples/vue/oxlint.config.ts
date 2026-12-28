@@ -1,6 +1,3 @@
-import { vueConfig, typescriptConfig } from '@ducheng1/oxlint-config'
-import { defineConfig } from 'oxlint'
+import { defineConfig } from '@ducheng1/oxlint-config'
 
-export default defineConfig({
-  extends: [vueConfig(), typescriptConfig()],
-})
+export default defineConfig()

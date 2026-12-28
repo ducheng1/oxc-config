@@ -1,6 +1,5 @@
-import { baseConfig } from '@ducheng1/oxlint-config'
-import { defineConfig } from 'oxlint'
+import { defineConfig } from '@ducheng1/oxlint-config'
 
 export default defineConfig({
-  extends: [baseConfig()],
+  typescript: true,
 })
