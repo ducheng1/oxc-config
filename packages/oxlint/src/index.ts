@@ -1,5 +1,6 @@
-export { default as baseConfig } from './base'
-export { default as typescriptConfig } from './typescript'
-export { default as vueConfig } from './vue'
-export { default as reactConfig } from './react'
-export { default as nextjsConfig } from './nextjs'
+import { defineConfig } from './defineConfig'
+
+export { defineConfig }
+export type { DefineConfigOptions, ModuleConfig } from './defineConfig'
+
+export default defineConfig

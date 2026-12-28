@@ -30,26 +30,6 @@
     ".": {
       "import": "./dist/index.mjs",
       "types": "./dist/index.d.ts"
-    },
-    "./base": {
-      "import": "./dist/base.mjs",
-      "types": "./dist/base.d.ts"
-    },
-    "./typescript": {
-      "import": "./dist/typescript.mjs",
-      "types": "./dist/typescript.d.ts"
-    },
-    "./react": {
-      "import": "./dist/react.mjs",
-      "types": "./dist/react.d.ts"
-    },
-    "./nextjs": {
-      "import": "./dist/nextjs.mjs",
-      "types": "./dist/nextjs.d.ts"
-    },
-    "./vue": {
-      "import": "./dist/vue.mjs",
-      "types": "./dist/vue.d.ts"
     }
   },
   "scripts": {

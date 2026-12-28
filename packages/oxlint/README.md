@@ -19,75 +19,88 @@ pnpm add -D oxlint-tsgolint
 
 ## Usage
 
-Create an `oxlint.config.ts` file in your project root and pick the preset that matches your project:
+Create an `oxlint.config.ts` file in your project root and configure it through the unified `defineConfig` entry:
 
 ```typescript
-import { baseConfig } from '@ducheng1/oxlint-config'
-import { defineConfig } from 'oxlint'
+import { defineConfig } from '@ducheng1/oxlint-config'
 
 export default defineConfig({
-  extends: [baseConfig()],
+  typescript: true,
+  react: true,
 })
 ```
 
-For a TypeScript project, use `typescriptConfig`:
+## Options
+
+`eslint`, `import`, `promise`, and `unicorn` rules are enabled by default. Other modules are opt-in:
+
+| Option       | Default | Description                                         |
+| ------------ | ------- | --------------------------------------------------- |
+| `eslint`     | `true`  | `eslint` rules                                      |
+| `import`     | `true`  | `import` rules                                      |
+| `promise`    | `true`  | `promise` rules                                     |
+| `unicorn`    | `true`  | `unicorn` rules                                     |
+| `typescript` | `false` | `typescript` rules with type-aware checking enabled |
+| `react`      | `false` | `react` and `react-perf` rules                      |
+| `nextjs`     | `false` | `react`, `react-perf`, and `nextjs` rules           |
+| `vue`        | `false` | `vue` rules                                         |
+
+Every module option accepts a `boolean` or a config object to override the module's rules:
 
 ```typescript
-import { typescriptConfig } from '@ducheng1/oxlint-config'
-import { defineConfig } from 'oxlint'
+import { defineConfig } from '@ducheng1/oxlint-config'
 
 export default defineConfig({
-  extends: [typescriptConfig()],
+  react: {
+    rules: {
+      'react/no-array-index-key': 'off',
+    },
+  },
+  typescript: false,
 })
 ```
 
-## Available presets
+Built-in `env.builtin`, `env.es2020`, `env.browser` are enabled, and common generated files, lockfiles, editor folders, and caches (`node_modules`, `dist`, `.turbo`, `.tanstack`, etc.) are ignored by default.
 
-| Config     | Import                                                       | Built-in rules                                  |
-| ---------- | ------------------------------------------------------------ | ----------------------------------------------- |
-| Base       | `import { baseConfig } from '@ducheng1/oxlint-config'`       | `eslint`, `import`, `promise`, `unicorn`        |
-| TypeScript | `import { typescriptConfig } from '@ducheng1/oxlint-config'` | `typescript` (with type-aware checking enabled) |
-| React      | `import { reactConfig } from '@ducheng1/oxlint-config'`      | Base plus `react`, `react-perf`                 |
-| Next.js    | `import { nextjsConfig } from '@ducheng1/oxlint-config'`     | Base plus `react`, `react-perf`, `nextjs`       |
-| Vue        | `import { vueConfig } from '@ducheng1/oxlint-config'`        | Base plus `vue`                                 |
+## Passing custom config
 
-All presets also enable `env.builtin` and ignore common generated files, lockfiles, editor folders, and caches (`node_modules`, `dist`, `.turbo`, `.tanstack`, etc.).
-
-## Extending a preset
-
-Every preset accepts an optional custom config, which is deep-merged into the preset:
+Any other `OxlintConfig` fields can be passed in the first argument. Additional config objects can be passed as rest arguments, deep-merged from left to right with later values taking precedence:
 
 ```typescript
-import { typescriptConfig } from '@ducheng1/oxlint-config'
-import { defineConfig } from 'oxlint'
+import { defineConfig } from '@ducheng1/oxlint-config'
 
-export default defineConfig({
-  extends: [
-    typescriptConfig({
-      rules: {
-        // Your project-specific rules
-      },
-    }),
-  ],
-})
+export default defineConfig(
+  {
+    typescript: true,
+    react: true,
+    ignorePatterns: ['route-tree.gen.ts'],
+  },
+  {
+    rules: {
+      // Your project-specific rules
+    },
+  },
+)
 ```
+
+`ignorePatterns` is merged with the built-in patterns, so generated files such as `**/dist/**` and `**/node_modules/**` stay ignored.
 
 Merge behavior:
 
-- Plain objects (e.g. `rules`, `env`, `options`) are merged recursively; user values take precedence
+- Plain objects (e.g. `rules`, `env`, `options`) are merged recursively; later values take precedence
 - Arrays under `extends`, `plugins`, and `ignorePatterns` are concatenated and deduplicated
-- Other arrays (e.g. a rule's severity/options tuple) are replaced by the user value
+- Other arrays (e.g. a rule's severity/options tuple) are replaced by the later value
 
-Rules can also be added or overridden directly on the config:
+## Utilities
+
+`isInProjectRoot` checks whether a file is located directly in the project root. When `filePath` is omitted, the calling file is checked (falling back to the current working directory when it cannot be determined). The project root is detected by walking up to the nearest Git or workspace root (`.git`, `pnpm-workspace.yaml`, `lerna.json`, `package.json` with `workspaces`, etc.):
 
 ```typescript
-import { typescriptConfig } from '@ducheng1/oxlint-config'
-import { defineConfig } from 'oxlint'
+import { isInProjectRoot } from '@ducheng1/oxlint-config'
 
-export default defineConfig({
-  extends: [typescriptConfig()],
-  rules: {
-    // Your project-specific rules
-  },
-})
+isInProjectRoot('oxlint.config.ts') // true
+isInProjectRoot('src/index.ts') // false
+isInProjectRoot('oxlint.config.ts', { rootDir: process.cwd() }) // true
 ```
+
+`findProjectRoot` returns the detected project root directory, or `undefined` when no Git or workspace root is found.

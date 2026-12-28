@@ -20,12 +20,15 @@
   "devDependencies": {
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
+    "@types/node": "catalog:",
     "cz-git": "catalog:",
     "czg": "catalog:",
     "husky": "catalog:",
+    "local-pkg": "catalog:",
     "nano-staged": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:"
   },

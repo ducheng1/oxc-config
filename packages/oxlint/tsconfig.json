@@ -2,7 +2,8 @@
   "compilerOptions": {
     "target": "es2020",
     "module": "es2020",
-    "strict": true
+    "strict": true,
+    "types": ["node"]
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist"]
