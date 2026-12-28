@@ -1,6 +1,6 @@
 {
   "name": "@ducheng1/oxlint-config",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "",
   "keywords": [
     "linter config",
@@ -37,8 +37,12 @@
     "release": "bumpp"
   },
   "devDependencies": {
+    "@e18e/eslint-plugin": "catalog:",
     "bumpp": "catalog:",
     "oxlint": "catalog:",
     "tsdown": "catalog:"
+  },
+  "peerDependencies": {
+    "@e18e/eslint-plugin": "catalog:"
   }
 }

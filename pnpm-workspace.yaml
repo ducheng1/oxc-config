@@ -23,3 +23,4 @@ catalog:
     local-pkg: ^2.0.0
     oxlint-tsgolint: ^7.1.2000
     '@types/node': ^26.6.12
+    '@e18e/eslint-plugin': ^0.8.1
