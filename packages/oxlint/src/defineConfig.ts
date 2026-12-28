@@ -14,6 +14,7 @@ import {
   typescriptRules,
   unicornRules,
   vueRules,
+  oxcRules,
 } from './modules'
 import { mergeConfig } from './utils/mergeConfig'
 import { getCallerFile, isInProjectRoot } from './utils/projectRoot'
@@ -39,6 +40,7 @@ export interface DefineConfigOptions extends OxlintConfig {
   react?: ModuleConfig
   nextjs?: ModuleConfig
   vue?: ModuleConfig
+  oxc?: ModuleConfig
 }
 
 interface ModuleDefinition {
@@ -87,6 +89,7 @@ export const defineConfig = (
     react,
     nextjs,
     vue,
+    oxc,
     ...userConfig
   } = options
 
@@ -119,6 +122,7 @@ export const defineConfig = (
     [{ base: importRules, enabledByDefault: true }, importOption],
     [{ base: promiseRules, enabledByDefault: true }, promise],
     [{ base: unicornRules, enabledByDefault: true }, unicorn],
+    [{ base: oxcRules, enabledByDefault: true }, oxc],
     [
       {
         base: typescriptModule,

@@ -1,6 +1,7 @@
 export * from './eslint'
 export * from './import'
 export * from './nextjs'
+export * from './oxc'
 export * from './promise'
 export * from './react'
 export * from './typescript'
