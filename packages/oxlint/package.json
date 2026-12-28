@@ -1,6 +1,6 @@
 {
   "name": "@ducheng1/oxlint-config",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "",
   "keywords": [
     "linter config",
@@ -23,14 +23,12 @@
     "README.zh.md"
   ],
   "type": "module",
-  "main": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
-    "./*": "./dist/*",
-    ".": {
-      "import": "./dist/index.mjs",
-      "types": "./dist/index.d.ts"
-    }
+    ".": "./dist/index.mjs",
+    "./defineConfig": "./dist/defineConfig.mjs",
+    "./e18e-plugin": "./dist/e18e-plugin.mjs",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsdown",
@@ -42,7 +40,17 @@
     "oxlint": "catalog:",
     "tsdown": "catalog:"
   },
-  "peerDependencies": {
-    "@e18e/eslint-plugin": "catalog:"
+  "inlinedDependencies": {
+    "@e18e/eslint-plugin": "0.8.1",
+    "acorn": "8.19.2",
+    "empathic": "2.1.0",
+    "local-pkg": "2.0.0",
+    "mlly": "1.8.2",
+    "module-replacements": "3.5.0",
+    "oxlint": "1.99.0",
+    "pathe": "2.0.3",
+    "quansync": "1.0.0",
+    "ufo": "1.6.4",
+    "verkit": "0.4.1"
   }
 }
