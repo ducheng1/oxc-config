@@ -20,4 +20,6 @@ export const IGNORE_PATTERNS = [
   'yarn.lock',
   'pnpm-lock.yaml',
   'bun.lock',
+  'upm.lock',
+  'aube-lock.yaml',
 ]

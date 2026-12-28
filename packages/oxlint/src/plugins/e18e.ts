@@ -1,10 +1,21 @@
+import * as path from 'node:path'
+import { pathToFileURL } from 'node:url'
+
 import type { OxlintConfig } from 'oxlint'
+
+import { getPackageDir } from '../utils/projectRoot'
+
+// Oxlint resolves JS plugin specifiers relative to the user's config file, so
+// point it at the bundled plugin inside this package instead.
+const e18ePluginSpecifier = pathToFileURL(
+  path.join(getPackageDir(), 'dist', 'e18e-plugin.mjs'),
+).href
 
 export const e18eRules: OxlintConfig = {
   jsPlugins: [
     {
       name: 'e18e',
-      specifier: '@e18e/eslint-plugin',
+      specifier: e18ePluginSpecifier,
     },
   ],
   rules: {

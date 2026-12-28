@@ -44,7 +44,7 @@ const resolveDirectory = (target: string): string => {
 const normalizePath = (target: string): string =>
   process.platform === 'win32' ? target.toLowerCase() : target
 
-const getPackageDir = (): string => {
+export const getPackageDir = (): string => {
   const start = path.dirname(fileURLToPath(import.meta.url))
   let current = start
   for (;;) {
