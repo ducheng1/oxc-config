@@ -37,8 +37,12 @@
     "release": "bumpp"
   },
   "devDependencies": {
+    "@e18e/eslint-plugin": "catalog:",
     "bumpp": "catalog:",
     "oxlint": "catalog:",
     "tsdown": "catalog:"
+  },
+  "peerDependencies": {
+    "@e18e/eslint-plugin": "catalog:"
   }
 }

@@ -16,6 +16,7 @@ import {
   vueRules,
   oxcRules,
 } from './modules'
+import { e18eRules } from './plugins'
 import { mergeConfig } from './utils/mergeConfig'
 import { getCallerFile, isInProjectRoot } from './utils/projectRoot'
 
@@ -41,6 +42,7 @@ export interface DefineConfigOptions extends OxlintConfig {
   nextjs?: ModuleConfig
   vue?: ModuleConfig
   oxc?: ModuleConfig
+  e18e?: ModuleConfig
 }
 
 interface ModuleDefinition {
@@ -90,6 +92,7 @@ export const defineConfig = (
     nextjs,
     vue,
     oxc,
+    e18e,
     ...userConfig
   } = options
 
@@ -123,6 +126,7 @@ export const defineConfig = (
     [{ base: promiseRules, enabledByDefault: true }, promise],
     [{ base: unicornRules, enabledByDefault: true }, unicorn],
     [{ base: oxcRules, enabledByDefault: true }, oxc],
+    [{ base: e18eRules, enabledByDefault: true }, e18e],
     [
       {
         base: typescriptModule,
